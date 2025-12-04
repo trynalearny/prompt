@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Venus — Amazing Web3 Products Done Right</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind config: extend colors and enable dark mode via class -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            venusIndigo: {
+              500: '#4f46e5',
+              600: '#4338ca'
+            },
+            venusSlate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              700: '#334155',
+              800: '#1f2937'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* A small focus-style improvement for keyboard users */
+    :focus { outline: none; }
+    .focus-ring:focus {
+      box-shadow: 0 0 0 4px rgba(79,70,229,0.12);
+      outline: none;
+    }
+  </style>
+</head>
+<body class="bg-venusSlate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- NAVIGATION -->
+  <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div class="flex items-center gap-4">
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-venusIndigo-500 to-venusIndigo-600 flex items-center justify-center shadow-md">
+              <!-- simple mark -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 2a1 1 0 00-.894.553L6.382 8H3a1 1 0 000 2h4a1 1 0 00.894-.553L10 4l2.106 5.447A1 1 0 0013 10h4a1 1 0 100-2h-3.382l-2.724-5.447A1 1 0 0010 2z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-lg tracking-wide">Venus</span>
+          </a>
+        </div>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="#" class="text-sm font-medium hover:text-venusIndigo-500 dark:hover:text-venusIndigo-400">Home</a>
+          <a href="#about" class="text-sm font-medium hover:text-venusIndigo-500 dark:hover:text-venusIndigo-400">About us</a>
+          <a href="#services" class="text-sm font-medium hover:text-venusIndigo-500 dark:hover:text-venusIndigo-400">Services</a>
+          <a href="#contact" class="text-sm font-medium hover:text-venusIndigo-500 dark:hover:text-venusIndigo-400">Contact</a>
+        </div>
+
+        <!-- Right actions -->
+        <div class="flex items-center gap-3">
+          <!-- Dark mode toggle -->
+          <button id="themeToggle" aria-label="Toggle dark mode" class="p-2 rounded-md focus-ring">
+            <!-- icon toggles via JS -->
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <!-- sun by default -->
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 6.05L5.636 4.636m12.728 0L17.95 6.05M7.05 17.95l-1.414 1.414" />
+            </svg>
+          </button>
+
+          <div class="hidden sm:flex sm:items-center sm:gap-2">
+            <a href="#" class="text-sm font-medium hover:underline">Sign in</a>
+            <a href="#" class="inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold bg-venusIndigo-500 hover:bg-venusIndigo-600 text-white shadow-sm">Sign up</a>
+          </div>
+
+          <!-- Mobile hamburger -->
+          <div class="md:hidden">
+            <button id="mobileMenuButton" aria-label="Open menu" class="p-2 rounded-md focus-ring">
+              <svg id="hamburger" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700 dark:text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-4 pt-4 pb-6 space-y-2 border-t border-slate-200 dark:border-slate-700">
+        <a href="#" class="block text-base font-medium">Home</a>
+        <a href="#about" class="block text-base font-medium">About us</a>
+        <a href="#services" class="block text-base font-medium">Services</a>
+        <a href="#contact" class="block text-base font-medium">Contact</a>
+        <div class="pt-2 flex gap-2">
+          <a href="#" class="flex-1 text-center px-3 py-2 rounded-md border border-slate-200 dark:border-slate-700">Sign in</a>
+          <a href="#" class="flex-1 text-center px-3 py-2 rounded-md bg-venusIndigo-500 text-white">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO -->
+    <section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          Amazing Web3 Products Done Right
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-300">
+          We design and build secure, user-friendly Web3 experiences — from wallets to marketplaces — that scale with your vision.
+        </p>
+
+        <div class="flex items-center gap-4">
+          <a href="#" class="inline-flex items-center justify-center px-6 py-3 rounded-lg text-white font-semibold bg-venusIndigo-500 hover:bg-venusIndigo-600 shadow-md">
+            Free Trial — Act now.
+          </a>
+          <a href="#services" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:underline">See features</a>
+        </div>
+
+        <!-- small trust badges / quick points -->
+        <div class="flex flex-wrap gap-3 text-sm text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Secure by design</span>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Audited smart contracts</span>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Scalable infra</span>
+        </div>
+      </div>
+
+      <!-- Right side image -->
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?w=1600&q=80&auto=format&fit=crop
+" alt="Modern dashboard on multiple devices" class="w-full rounded-2xl shadow-xl object-cover min-h-[240px]" />
+        <div class="absolute -bottom-6 -right-8 hidden sm:block">
+          <div class="p-2 bg-white rounded-full shadow-md dark:bg-slate-800">
+            <!-- small accent illustration (Heroicons) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-venusIndigo-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L9.243 8.485 2 9.27l5.5 4.47L5.823 22 12 18.27 18.177 22 16.5 13.74 22 9.27l-7.243-.785L12 2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / MISSION -->
+    <section id="about" class="mt-20 bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm">
+      <div class="max-w-4xl">
+        <h2 class="text-2xl font-bold">Why choose Venus?</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-300">
+          We combine product-led design with robust blockchain engineering. Our team focuses on practical, secure solutions that deliver measurable user retention and business growth.
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICES / FEATURES -->
+    <section id="services" class="mt-12">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold">Our Services</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Solutions tailored for Web3 teams, builders and enterprises.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Cube -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M20 7l-8-4-8 4m0 6l8 4 8-4M4 7v6m16-6v6" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Product Design</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            Rapid product discovery, user testing and high-fidelity UI/UX that turn blockchain complexity into delightful experiences.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Shield Check -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M9 12l2 2 4-4m1-5.2V7a9 9 0 11-10 0V6.8" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Security & Audits</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            Smart contract audits, threat modeling and secure-by-default architecture so your users and funds remain safe.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Server -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M4 6h16M4 10h16M8 6v12M8 14h8" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Infrastructure</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            Managed node infrastructure, monitoring, and optimized backends for resilient dApps and APIs.
+          </p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Users -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M17 20v-2a4 4 0 00-3-3.87M7 20v-2a4 4 0 013-3.87m4 0a4 4 0 10-8 0 4 4 0 008 0z" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Growth & Analytics</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            User funnels, on-chain analytics and retention frameworks designed to increase adoption and lifetime value.
+          </p>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Sparkles -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M5 3l2.09 4.26L11 9l-3.91 1.74L5 15l-1-4.26L1 9l3 0zM19 9l2 1-2 1-1 4-1-4-2-1 2-1 1-4 1 4z" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Design Systems</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            Reusable component libraries and accessible patterns speed up delivery and keep product quality consistent.
+          </p>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Cog -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M10.325 4.317l.693-1.386a1 1 0 011.964 0l.693 1.386A7.002 7.002 0 0118.683 9.7l1.386.693a1 1 0 010 1.964l-1.386.693a7.002 7.002 0 01-3.706 4.664l-.693 1.386a1 1 0 01-1.964 0l-.693-1.386a7.002 7.002 0 01-4.664-3.706l-1.386-.693a1 1 0 010-1.964l1.386-.693A7.002 7.002 0 0110.325 4.317z" />
+            </svg>
+          </div>
+          <h4 class="font-semibold">Custom Integrations</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">
+            Wallet integrations, cross-chain bridges and bespoke APIs to connect your product with the wider ecosystem.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section id="contact" class="mt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <!-- left image -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Team discussing product roadmap" class="w-full h-full object-cover min-h-[360px]" />
+        </div>
+
+        <!-- form -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-md">
+          <h4 class="text-xl font-semibold">Start your free trial</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tell us a bit about your project and we'll reach out within 1 business day.</p>
+
+          <form action="#" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="name" class="block text-sm font-medium">Name</label>
+              <input id="name" name="name" required type="text" placeholder="Your full name" class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus-ring" />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium">Email</label>
+              <input id="email" name="email" required type="email" placeholder="you@company.com" class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus-ring" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium">Message</label>
+              <textarea id="message" name="message" required rows="5" placeholder="Briefly describe your product or needs" class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus-ring"></textarea>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="submit" class="px-5 py-2 rounded-lg bg-venusIndigo-500 text-white font-semibold shadow-sm hover:bg-venusIndigo-600">Request demo</button>
+              <p class="text-sm text-slate-500 dark:text-slate-300">We respect your privacy and won't share your contact details.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-venusIndigo-500 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 2L7.243 8.485 0 9.27l5.5 4.47L3.823 22 10 18.27 16.177 22 14.5 13.74 20 9.27l-7.243-.785L10 2z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-lg">Venus</span>
+          </a>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 max-w-xs">Product design and engineering for Web3 startups and enterprises. We build secure, scalable, and delightful user experiences.</p>
+
+          <div class="mt-4 flex items-center gap-3">
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50"><i class="fab fa-github"></i></a>
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <h5 class="font-semibold">Quick links</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#" class="hover:underline">Home</a></li>
+              <li><a href="#services" class="hover:underline">Services</a></li>
+              <li><a href="#contact" class="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold">Resources</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#" class="hover:underline">Docs</a></li>
+              <li><a href="#" class="hover:underline">API</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold">Company</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#" class="hover:underline">About us</a></li>
+              <li><a href="#" class="hover:underline">Careers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold">Contact</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>hello@venus.example</li>
+              <li>+1 (555) 123-4567</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        &copy; <span id="year"></span> Venus. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript: theme toggle, mobile menu, small UX helpers -->
+  <script>
+    // initialize year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // apply saved preference
+    const savedTheme = localStorage.getItem('venus-theme');
+    if (savedTheme === 'dark') {
+      htmlEl.classList.add('dark');
+      setIconDark();
+    } else if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+      setIconLight();
+    } else {
+      // if no saved preference, follow system
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) {
+        htmlEl.classList.add('dark');
+        setIconDark();
+      } else {
+        setIconLight();
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('venus-theme', isDark ? 'dark' : 'light');
+      if (isDark) setIconDark(); else setIconLight();
+    });
+
+    function setIconDark() {
+      themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />';
+      themeIcon.classList.add('text-slate-300');
+    }
+    function setIconLight() {
+      themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 6.05L5.636 4.636m12.728 0L17.95 6.05M7.05 17.95l-1.414 1.414" />';
+      themeIcon.classList.remove('text-slate-300');
+    }
+
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuButton?.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        // change hamburger to X
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+      } else {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />';
+      }
+    });
+
+    // Close mobile menu on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />';
+      }
+    });
+  </script>
+</body>
+</html>
