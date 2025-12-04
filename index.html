@@ -1,402 +1,462 @@
-<!DOCTYPE html>
-<html lang="en" class="light">
+<!doctype html>
+<html lang="en" class="antialiased">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venus - Amazing Web3 Products</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom scrollbar for better aesthetics, especially in dark mode */
-        body::-webkit-scrollbar {
-            width: 8px;
-        }
-        body::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        .dark body::-webkit-scrollbar-track {
-            background: #1f2937; /* Gray-800 equivalent */
-        }
-        body::-webkit-scrollbar-thumb {
-            background: #6366f1; /* Indigo-500 */
-            border-radius: 4px;
-        }
-        body::-webkit-scrollbar-thumb:hover {
-            background: #4f46e5; /* Indigo-600 */
-        }
-        .dark body::-webkit-scrollbar-thumb {
-            background: #4f46e5;
-        }
-        .dark body::-webkit-scrollbar-thumb:hover {
-            background: #6366f1;
-        }
-    </style>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-gray': '#475569',
-                        'indigo-dark': '#3730a3',
-                    },
-                }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Venus — Amazing Web3 Products Done Right</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome (social icons) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Tailwind config: dark mode via class, extend a couple colors -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            venusIndigo: {
+              500: '#4f46e5',
+              600: '#4338ca'
+            },
+            venusSlate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              700: '#334155',
+              800: '#1f2937'
             }
+          },
+          borderRadius: {
+            'xl2': '1rem'
+          }
         }
-    </script>
+      }
+    }
+  </script>
 </head>
-<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+<body class="bg-venusSlate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
-        <symbol id="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
-        <symbol id="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M6 18L18 6M6 6l12 12"></path></symbol>
-        <symbol id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></symbol>
-        <symbol id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></symbol>
-        <symbol id="lock-closed-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a2.25 2.25 0 0 0-4.5 0v-3A6.75 6.75 0 0 1 12 0a6.75 6.75 0 0 1 6.75 6.75v3a2.25 2.25 0 0 0 4.5 0v-3A5.25 5.25 0 0 0 12 1.5zm3.5 7.5v-3a3.75 3.75 0 0 0-7.5 0v3h-2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2z" clip-rule="evenodd" /></symbol>
-        <symbol id="rocket-launch-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11.999 1.5a1.5 1.5 0 0 1 1.5 1.5v3.25l7.536 7.536a2.25 2.25 0 0 1-3.182 3.182L13.75 9.75h-3.25a1.5 1.5 0 0 1-1.5-1.5v-1.5a1.5 1.5 0 0 1 1.5-1.5h1.5a.75.75 0 0 0 .75-.75V3a1.5 1.5 0 0 1 1.5-1.5zm-5.632 17.182L11.75 14.25h3.25a1.5 1.5 0 0 0 1.5-1.5v-3.25l-7.536-7.536a2.25 2.25 0 0 0-3.182 3.182L9.75 13.75v3.25a1.5 1.5 0 0 0 1.5 1.5h1.5a.75.75 0 0 1 .75.75v1.5a1.5 1.5 0 0 1-1.5 1.5H7.75a1.5 1.5 0 0 1-1.5-1.5v-1.5a.75.75 0 0 1 .75-.75z" clip-rule="evenodd" /></symbol>
-        <symbol id="chart-pie-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.09 16.5A7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 7.91 11.025l-7.91 3.518-7.91-3.518zM12 1.5A10.5 10.5 0 0 0 1.5 12a10.5 10.5 0 0 0 10.5 10.5V1.5z"/></symbol>
-        <symbol id="user-group-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11.5 8C8.42 8 6 10.42 6 13.5v2.25A.75.75 0 0 0 6.75 16.5h10.5A.75.75 0 0 0 18 15.75V13.5C18 10.42 15.58 8 12.5 8h-1zm.5-3.5C12 4.22 12.5 4.5 12.5 5v1.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5V5c0-.28.22-.5.5-.5h1zM18.75 19.5a.75.75 0 0 0 .75-.75V15.75a.75.75 0 0 0-1.5 0v3A.75.75 0 0 0 18.75 19.5zm-15 0a.75.75 0 0 0 .75-.75V15.75a.75.75 0 0 0-1.5 0v3A.75.75 0 0 0 3.75 19.5z" clip-rule="evenodd" /></symbol>
-        <symbol id="currency-dollar-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm-.75-7.5a.75.75 0 0 0 1.5 0V11a.75.75 0 0 0-1.5 0v2.5zM12 17.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zM12 6.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></symbol>
-        <symbol id="globe-alt-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v1.5A.75.75 0 0 1 12 5.25a.75.75 0 0 1-.75-.75V3a.75.75 0 0 1 .75-.75zm0 15a.75.75 0 0 1 .75.75v1.5A.75.75 0 0 1 12 21.75a.75.75 0 0 1-.75-.75v-1.5a.75.75 0 0 1 .75-.75zM3.75 12a.75.75 0 0 1 .75-.75h1.5A.75.75 0 0 1 6 12a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75zm15 0a.75.75 0 0 1 .75-.75h1.5A.75.75 0 0 1 21 12a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75zM6 6a.75.75 0 0 1 .53-.22l1.06 1.06a.75.75 0 0 1-1.06 1.06L5.47 6.81A.75.75 0 0 1 6 6zM18 6a.75.75 0 0 1 .22.53l-1.06 1.06a.75.75 0 0 1-1.06-1.06l1.06-1.06A.75.75 0 0 1 18 6zM6 18a.75.75 0 0 1 .22-.53l1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06A.75.75 0 0 1 6 18zM18 18a.75.75 0 0 1-1.06.22l-1.06-1.06a.75.75 0 0 1 1.06-1.06l1.06 1.06a.75.75 0 0 1-.22 1.06z" clip-rule="evenodd" /></symbol>
-        <symbol id="linkedin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17A1.5 1.5 0 0 0 22 20.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3v10zM6.5 7.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.5 11.5h-3v-5c0-1.25-.5-2-1.5-2s-1.5.75-1.5 2v5H10V9h3v1.5c.5-1 1.5-1.5 2.5-1.5 2.5 0 4 1.5 4 4.5v5.5z"/></symbol>
-        <symbol id="twitter-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.34-1.6.57-2.46.69.88-.53 1.56-1.37 1.88-2.37-.83.49-1.75.85-2.73 1.04C18.3 4.56 17.26 4 16.14 4c-2.37 0-4.3 1.93-4.3 4.3 0 .34.04.67.11.99-3.57-.18-6.74-1.89-8.86-4.48-.37.64-.58 1.38-.58 2.15 0 1.49.76 2.81 1.92 3.59-.7-.02-1.35-.22-1.92-.53v.06c0 2.08 1.48 3.82 3.44 4.22-.36.1-.74.15-1.13.15-.28 0-.55-.03-.81-.08.55 1.71 2.14 2.95 4.02 2.99-1.47 1.15-3.33 1.84-5.36 1.84-.35 0-.69-.02-1.03-.06 1.89 1.21 4.14 1.92 6.56 1.92 7.87 0 12.08-6.53 12.08-12.23 0-.19-.01-.38-.01-.57.83-.6 1.55-1.36 2.11-2.22z"/></symbol>
-        <symbol id="instagram-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07c3.27.145 4.743 1.733 4.888 4.887.057 1.266.07 1.646.07 4.85s-.013 3.584-.07 4.85c-.145 3.27-1.733 4.743-4.887 4.888-1.266.057-1.646.07-4.85.07s-3.584-.013-4.85-.07c-3.27-.145-4.743-1.733-4.888-4.887-.057-1.266-.07-1.646-.07-4.85s.013-3.584.07-4.85c.145-3.27 1.733-4.743 4.887-4.888 1.266-.057 1.646-.07 4.85-.07zm0 1.46c-3.12 0-3.484.012-4.72.07s-2.58.553-3.322 1.295c-.742.742-1.233 1.586-1.295 3.322-.058 1.236-.07 1.6-4.07 4.72s.012 3.484.07 4.72c.062 1.736.553 2.58 1.295 3.322.742.742 1.586 1.233 3.322 1.295 1.236.058 1.6.07 4.72.07s3.484-.012 4.72-.07c1.736-.062 2.58-.553 3.322-1.295.742-.742 1.233-1.586 1.295-3.322.058-1.236.07-1.6.07-4.72s-.012-3.484-.07-4.72c-.062-1.736-.553-2.58-1.295-3.322-.742-.742-1.586-1.233-3.322-1.295-1.236-.058-1.6-.07-4.72-.07zm0 2.58a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5zm0 1.5a3.25 3.25 0 1 1 0 6.5 3.25 3.25 0 0 1 0-6.5zm8.5-4.5a1.125 1.125 0 1 0 0 2.25 1.125 1.125 0 0 0 0-2.25z"/></symbol>
-    </svg>
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/70 dark:bg-slate-800/70 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16" aria-label="Main navigation">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-venusIndigo-500 to-venusIndigo-600 flex items-center justify-center shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a1 1 0 00-.894.553L6.382 8H3a1 1 0 000 2h4a1 1 0 00.894-.553L10 4l2.106 5.447A1 1 0 0013 10h4a1 1 0 100-2h-3.382l-2.724-5.447A1 1 0 0010 2z" />
+            </svg>
+          </div>
+          <span class="font-semibold text-lg tracking-wide">Venus</span>
+        </a>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const themeToggle = document.getElementById('theme-toggle');
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
+        <!-- Links (desktop) -->
+        <ul class="hidden md:flex md:items-center md:space-x-6" role="menubar" aria-label="Primary">
+          <li><a href="#home" class="text-sm font-medium hover:text-venusIndigo-500">Home</a></li>
+          <li><a href="#about" class="text-sm font-medium hover:text-venusIndigo-500">About</a></li>
+          <li><a href="#services" class="text-sm font-medium hover:text-venusIndigo-500">Services</a></li>
+          <li><a href="#contact" class="text-sm font-medium hover:text-venusIndigo-500">Contact</a></li>
+        </ul>
 
-            // --- Dark Mode Toggle ---
-            const toggleDarkMode = () => {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.classList.add('light');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.classList.remove('light');
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-                updateToggleIcon();
-            };
+        <!-- Right actions -->
+        <div class="flex items-center gap-3">
+          <!-- Theme toggle -->
+          <button id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-venusIndigo-300">
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700 dark:text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 6.05L5.636 4.636m12.728 0L17.95 6.05M7.05 17.95l-1.414 1.414"/>
+            </svg>
+          </button>
 
-            const updateToggleIcon = () => {
-                const isDark = document.documentElement.classList.contains('dark');
-                const sunIcon = themeToggle.querySelector('#sun-icon-svg');
-                const moonIcon = themeToggle.querySelector('#moon-icon-svg');
-                
-                if (sunIcon && moonIcon) {
-                    sunIcon.style.display = isDark ? 'inline-block' : 'none';
-                    moonIcon.style.display = isDark ? 'none' : 'inline-block';
-                }
-            };
-            
-            // Initial theme setting based on localStorage or system preference
-            const storedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          <!-- Desktop auth -->
+          <div class="hidden sm:flex sm:items-center sm:gap-2">
+            <a href="#" class="text-sm font-medium hover:underline">Sign In</a>
+            <a href="#" class="inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold bg-venusIndigo-500 hover:bg-venusIndigo-600 text-white shadow-sm">Sign Up</a>
+          </div>
 
-            if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-                document.documentElement.classList.add('dark');
-                document.documentElement.classList.remove('light');
-            } else {
-                document.documentElement.classList.add('light');
-                document.documentElement.classList.remove('dark');
-            }
-            updateToggleIcon();
-
-            themeToggle.addEventListener('click', toggleDarkMode);
-
-            // --- Mobile Menu Toggle ---
-            mobileMenuButton.addEventListener('click', () => {
-                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
-                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
-                mobileMenu.classList.toggle('hidden');
-                
-                // Toggle hamburger/close icon
-                const menuIcon = mobileMenuButton.querySelector('#menu-icon-svg');
-                const closeIcon = mobileMenuButton.querySelector('#close-icon-svg');
-
-                if (menuIcon && closeIcon) {
-                    menuIcon.classList.toggle('hidden', !isExpanded); // Show menu icon when closed
-                    closeIcon.classList.toggle('hidden', isExpanded); // Show close icon when open
-                }
-            });
-        });
-    </script>
-    
-    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 shadow-lg dark:shadow-indigo-dark/50 backdrop-blur-sm transition-colors duration-300">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <a href="#home" class="flex-shrink-0 text-2xl font-bold text-indigo-600 dark:text-indigo-400">Venus</a>
-
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#home" class="text-slate-gray dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition duration-150">Home</a>
-                    <a href="#about" class="text-slate-gray dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition duration-150">About</a>
-                    <a href="#services" class="text-slate-gray dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition duration-150">Services</a>
-                    <a href="#contact" class="text-slate-gray dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition duration-150">Contact</a>
-                </div>
-
-                <div class="flex items-center space-x-3">
-                    <button id="theme-toggle" class="p-2 rounded-full text-slate-gray dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-150 focus:outline-none" aria-label="Toggle Dark/Light Theme">
-                        <svg id="moon-icon-svg" class="w-6 h-6 inline-block" fill="none" stroke="currentColor" aria-hidden="true"><use xlink:href="#moon-icon"/></svg>
-                        <svg id="sun-icon-svg" class="w-6 h-6 hidden" fill="none" stroke="currentColor" aria-hidden="true"><use xlink:href="#sun-icon"/></svg>
-                    </button>
-                    
-                    <div class="hidden md:flex space-x-3">
-                        <button class="px-4 py-2 text-sm font-medium text-slate-gray dark:text-gray-300 border border-slate-gray dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-150">Sign In</button>
-                        <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 transition duration-150">Sign Up</button>
-                    </div>
-
-                    <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-md text-slate-gray dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Mobile Menu">
-                        <svg id="menu-icon-svg" class="w-6 h-6 block" fill="none" stroke="currentColor" aria-hidden="true"><use xlink:href="#menu-icon"/></svg>
-                        <svg id="close-icon-svg" class="w-6 h-6 hidden" fill="none" stroke="currentColor" aria-hidden="true"><use xlink:href="#close-icon"/></svg>
-                    </button>
-                </div>
-            </div>
-        </nav>
-
-        <div class="hidden md:hidden absolute top-16 left-0 right-0 bg-white dark:bg-gray-800 shadow-xl border-t dark:border-gray-700" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-slate-gray dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700">Home</a>
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-gray dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700">About</a>
-                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-slate-gray dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700">Services</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-slate-gray dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700">Contact</a>
-            </div>
-            <div class="pt-4 pb-3 border-t border-gray-200 dark:border-gray-700 px-5 space-y-3">
-                <button class="w-full px-4 py-2 text-base font-medium text-slate-gray dark:text-gray-300 border border-slate-gray dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-150">Sign In</button>
-                <button class="w-full px-4 py-2 text-base font-medium text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 transition duration-150">Sign Up</button>
-            </div>
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button id="mobileMenuButton" aria-label="Open menu" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-venusIndigo-300">
+              <svg id="hamburger" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700 dark:text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+              </svg>
+            </button>
+          </div>
         </div>
-    </header>
+      </nav>
+    </div>
 
-    <main>
-        <section id="home" class="pt-16 pb-24 md:pb-32 lg:pb-40 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div class="order-2 md:order-1 text-center md:text-left">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight mb-4">
-                        Amazing <span class="text-indigo-600 dark:text-indigo-400">Web3 Products</span> Done Right.
-                    </h1>
-                    <p class="mt-4 text-lg sm:text-xl text-slate-gray dark:text-gray-300 max-w-xl mx-auto md:mx-0">
-                        We transform complex blockchain and decentralized concepts into **beautifully simple** and **highly intuitive** user experiences. Launch your next digital frontier with confidence.
-                    </p>
-                    <div class="mt-8 flex justify-center md:justify-start">
-                        <a href="#cta" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 shadow-xl transition duration-300 transform hover:scale-[1.02]">
-                            Start Building Now
-                        </a>
-                    </div>
-                </div>
-
-                <div class="order-1 md:order-2">
-                    <img class="w-full max-w-lg mx-auto rounded-3xl shadow-2xl dark:shadow-indigo-dark/50" 
-                        src="https://images.unsplash.com/photo-1639729606869-c48c9035e165?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                        alt="Abstract Web3 illustration with modern blockchain elements">
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="py-16 md:py-24 bg-white dark:bg-gray-900 transition-colors duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="order-2 lg:order-1">
-                    <img class="w-full max-w-lg mx-auto rounded-3xl shadow-xl dark:shadow-indigo-dark/50" 
-                        src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                        alt="Code interface and development team">
-                </div>
-                
-                <div class="order-1 lg:order-2">
-                    <h2 class="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase">Our Mission</h2>
-                    <p class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-                        A Dedicated Team for Decentralized Excellence
-                    </p>
-                    <p class="mt-4 text-lg text-slate-gray dark:text-gray-300">
-                        Venus was founded on the belief that Web3 infrastructure should be accessible, beautiful, and fundamentally trustworthy. We bridge the gap between complex protocols and seamless user interfaces.
-                    </p>
-                    <ul class="mt-6 space-y-4 text-slate-gray dark:text-gray-400">
-                        <li class="flex items-start">
-                            <svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mt-0.5" fill="currentColor"><use xlink:href="#user-group-icon"/></svg>
-                            <span class="ml-3">
-                                **Community-First Approach:** We actively engage with users and developers to iterate and build features that truly serve the decentralized community.
-                            </span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mt-0.5" fill="currentColor"><use xlink:href="#chart-pie-icon"/></svg>
-                            <span class="ml-3">
-                                **Uncompromising Quality:** Every line of code and every pixel of design passes rigorous quality assurance and security audits.
-                            </span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mt-0.5" fill="currentColor"><use xlink:href="#globe-alt-icon"/></svg>
-                            <span class="ml-3">
-                                **Global & Decentralized:** Our solutions are built to be globally available, censorship-resistant, and fully decentralized.
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="services" class="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase">Core Offerings</h2>
-                    <p class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-                        Features Built for the Decentralized Web
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg dark:shadow-indigo-dark/50 border dark:border-gray-700 transform hover:scale-[1.03] transition duration-300 ease-in-out group">
-                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900 dark:text-indigo-300 mb-4">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#lock-closed-icon"/></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                            Zero-Trust Security
-                        </h3>
-                        <p class="text-slate-gray dark:text-gray-400">
-                            Our architecture leverages audited smart contracts and best-in-class encryption, making security the core foundation of every product.
-                        </p>
-                    </div>
-
-                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg dark:shadow-indigo-dark/50 border dark:border-gray-700 transform hover:scale-[1.03] transition duration-300 ease-in-out group">
-                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900 dark:text-indigo-300 mb-4">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#rocket-launch-icon"/></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                            Blazing Fast Transactions
-                        </h3>
-                        <p class="text-slate-gray dark:text-gray-400">
-                            We optimize all product layers for minimal latency, ensuring your users experience instant finality and smooth, responsive interactions.
-                        </p>
-                    </div>
-
-                    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg dark:shadow-indigo-dark/50 border dark:border-gray-700 transform hover:scale-[1.03] transition duration-300 ease-in-out group">
-                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900 dark:text-indigo-300 mb-4">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#chart-pie-icon"/></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                            Transparent On-Chain Data
-                        </h3>
-                        <p class="text-slate-gray dark:text-gray-400">
-                            Gain deep insights with customizable dashboards and real-time analytics powered directly by your underlying blockchain data streams.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-indigo-50 dark:bg-gray-800/50 p-10 rounded-3xl shadow-xl dark:shadow-indigo-dark/50">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">
-                    Free trial. <span class="text-indigo-600 dark:text-indigo-400">Act now.</span>
-                </h2>
-                <p class="mt-4 text-lg text-slate-gray dark:text-gray-300">
-                    Experience the full power of our platform with no commitment. Start building your decentralized future today.
-                </p>
-                <div class="mt-8">
-                    <a href="#contact" class="inline-flex items-center justify-center px-10 py-3 border border-transparent text-base font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg transition duration-300 transform hover:translate-y-[-2px]">
-                        Get Started Free
-                    </a>
-                </div>
-            </div>
-        </section>
-
-
-        <section id="contact" class="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 class="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase">Get In Touch</h2>
-                    <p class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-                        Let's Discuss Your Project
-                    </p>
-                </div>
-
-                <div class="max-w-4xl mx-auto flex flex-col lg:flex-row rounded-3xl overflow-hidden shadow-2xl dark:shadow-indigo-dark/50">
-                    <div class="lg:w-1/3 min-h-64 lg:min-h-full bg-cover bg-center hidden lg:block" style="background-image: url('https://images.unsplash.com/photo-1549490349-866d9c669d67?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
-                        <div class="bg-indigo-600/50 h-full w-full flex items-center justify-center">
-                            </div>
-                    </div>
-                    
-                    <div class="lg:w-2/3 p-8 sm:p-12 bg-white dark:bg-gray-900">
-                        <form action="#" method="POST" class="space-y-6">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
-                                <input type="text" name="name" id="name" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 transition duration-150" placeholder="Jane Doe">
-                            </div>
-                            
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
-                                <input type="email" name="email" id="email" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 transition duration-150" placeholder="jane.doe@example.com">
-                            </div>
-                            
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
-                                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 transition duration-150" placeholder="Tell us about your Web3 project..."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="w-full flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition duration-300">
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-white dark:bg-gray-900 border-t dark:border-gray-700 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="col-span-2 md:col-span-1">
-                    <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">Venus</h3>
-                    <p class="text-sm text-slate-gray dark:text-gray-400">
-                        Building the decentralized future with intuitive UI/UX.
-                    </p>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Links</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#home" class="text-sm text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150">Home</a></li>
-                        <li><a href="#about" class="text-sm text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150">About</a></li>
-                        <li><a href="#services" class="text-sm text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150">Services</a></li>
-                        <li><a href="#contact" class="text-sm text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Contact</h4>
-                    <ul class="space-y-3">
-                        <li class="text-sm text-slate-gray dark:text-gray-400">Email: <a href="mailto:hello@venus.com" class="hover:text-indigo-600 dark:hover:text-indigo-400">hello@venus.com</a></li>
-                        <li class="text-sm text-slate-gray dark:text-gray-400">Phone: +1 (555) 123-4567</li>
-                        <li class="text-sm text-slate-gray dark:text-gray-400">HQ: Decentraland, Earth</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Connect</h4>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150" aria-label="LinkedIn">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#linkedin-icon"/></svg>
-                        </a>
-                        <a href="#" class="text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150" aria-label="Twitter">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#twitter-icon"/></svg>
-                        </a>
-                        <a href="#" class="text-slate-gray dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-150" aria-label="Instagram">
-                            <svg class="w-6 h-6" fill="currentColor"><use xlink:href="#instagram-icon"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-            
-            <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center">
-                <p class="text-sm text-slate-gray dark:text-gray-500">
-                    &copy; 2024 Venus. All rights reserved. Built with modern Web3 principles.
-                </p>
-            </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-4 pt-4 pb-6 space-y-2 border-t border-slate-200 dark:border-slate-700">
+        <a href="#home" class="block text-base font-medium">Home</a>
+        <a href="#about" class="block text-base font-medium">About</a>
+        <a href="#services" class="block text-base font-medium">Services</a>
+        <a href="#contact" class="block text-base font-medium">Contact</a>
+        <div class="pt-2 flex gap-2">
+          <a href="#" class="flex-1 text-center px-3 py-2 rounded-md border border-slate-200 dark:border-slate-700">Sign In</a>
+          <a href="#" class="flex-1 text-center px-3 py-2 rounded-md bg-venusIndigo-500 text-white">Sign Up</a>
         </div>
-    </footer>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO -->
+    <section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          Amazing Web3 Products Done Right.
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-300">
+          We craft secure, intuitive Web3 products — from wallets to marketplaces — with product-first design and engineering that scales with your users.
+        </p>
+
+        <div class="flex items-center gap-4">
+          <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-lg text-white font-semibold bg-venusIndigo-500 hover:bg-venusIndigo-600 shadow-md focus:outline-none focus:ring-2 focus:ring-venusIndigo-300">
+            Free trial — Act now.
+          </a>
+          <a href="#services" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:underline">Explore features</a>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-sm text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Secure by design</span>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Audited smart contracts</span>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700/40">Production-ready infra</span>
+        </div>
+      </div>
+
+      <!-- Hero image (fixed working Unsplash URL) -->
+      <div class="relative">
+        <img
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop"
+          alt="Modern dashboard interface on multiple devices"
+          class="w-full rounded-2xl shadow-xl object-cover min-h-[240px]" />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-16 bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 class="text-2xl font-bold">About Venus</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">
+            Venus is a product-led Web3 studio focused on user-first design, secure engineering, and measurable growth.
+          </p>
+
+          <ul class="mt-6 space-y-3 text-slate-700 dark:text-slate-200">
+            <li class="flex gap-3 items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-500 mt-1" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z"/>
+              </svg>
+              <div>
+                <strong class="block">Design-first product teams</strong>
+                <span class="text-sm text-slate-600 dark:text-slate-300">We validate product-market fit via prototypes and research before building.</span>
+              </div>
+            </li>
+
+            <li class="flex gap-3 items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-500 mt-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v3a2 2 0 01-2 2H8l-2 3v-3H4a2 2 0 01-2-2V5z" clip-rule="evenodd"/>
+              </svg>
+              <div>
+                <strong class="block">Security as a priority</strong>
+                <span class="text-sm text-slate-600 dark:text-slate-300">We design systems for minimal trust and perform rigorous audits.</span>
+              </div>
+            </li>
+
+            <li class="flex gap-3 items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-500 mt-1" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M3 3h14v2H3V3zm0 4h14v2H3V7zm0 4h8v2H3v-2z"/>
+              </svg>
+              <div>
+                <strong class="block">Production-ready infrastructure</strong>
+                <span class="text-sm text-slate-600 dark:text-slate-300">Managed nodes, observability, and scalable APIs to support growth.</span>
+              </div>
+            </li>
+
+            <li class="flex gap-3 items-start">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-500 mt-1" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 2a1 1 0 00-.894.553L6.382 8H3a1 1 0 000 2h4a1 1 0 00.894-.553L10 4l2.106 5.447A1 1 0 0013 10h4a1 1 0 100-2h-3.382l-2.724-5.447A1 1 0 0010 2z"/>
+              </svg>
+              <div>
+                <strong class="block">Growth & analytics</strong>
+                <span class="text-sm text-slate-600 dark:text-slate-300">Funnels and retention tooling to turn users into loyal customers.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mt-6">
+            <a href="#contact" class="inline-flex items-center px-4 py-2 rounded-md bg-venusIndigo-500 text-white font-medium shadow-sm hover:bg-venusIndigo-600">Get started</a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Team collaborating on product roadmap" class="w-full h-full object-cover min-h-[260px]"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="services" class="mt-12">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold">Services & Features</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Product design, security, infrastructure and integrations for Web3 teams.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature card template (6 cards) -->
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Pencil -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536M9 11l6 6L21 11l-6-6-6 6z"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Product Design</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">User-centered UI/UX and rapid prototyping to verify product direction before engineering work begins.</p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Shield Check -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M9 12l2 2 4-4m1-5.2V7a9 9 0 11-10 0V6.8"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Security & Audits</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Smart contract reviews, threat modeling and secure-by-default engineering practices.</p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Server -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M4 6h16M4 10h16M8 6v12M8 14h8"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Infrastructure</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Managed nodes, deployment automation and observability to keep services reliable at scale.</p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Users -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M17 20v-2a4 4 0 00-3-3.87M7 20v-2a4 4 0 013-3.87m4 0a4 4 0 10-8 0 4 4 0 008 0z"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Growth & Analytics</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Conversion funnels, on-chain metrics and A/B frameworks to increase user retention.</p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Cog -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M10.325 4.317l.693-1.386a1 1 0 011.964 0l.693 1.386A7.002 7.002 0 0118.683 9.7l1.386.693a1 1 0 010 1.964l-1.386.693a7.002 7.002 0 01-3.706 4.664l-.693 1.386a1 1 0 01-1.964 0l-.693-1.386a7.002 7.002 0 01-4.664-3.706l-1.386-.693a1 1 0 010-1.964l1.386-.693A7.002 7.002 0 0110.325 4.317z"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Custom Integrations</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Wallet integrations, cross-chain tooling and APIs to connect your product to the ecosystem.</p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-lg bg-venusIndigo-50 flex items-center justify-center mb-4">
+            <!-- Heroicon: Sparkles -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-venusIndigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" d="M5 3l2.09 4.26L11 9l-3.91 1.74L5 15l-1-4.26L1 9l3 0zM19 9l2 1-2 1-1 4-1-4-2-1 2-1 1-4 1 4z"/>
+            </svg>
+          </div>
+          <h4 class="font-semibold">Design Systems</h4>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Accessible components and a shared design language that speeds delivery and keeps quality high.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section id="contact" class="mt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <!-- left image -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1600&auto=format&fit=crop" alt="Team discussing roadmap and code" class="w-full h-full object-cover min-h-[360px]" />
+        </div>
+
+        <!-- form -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-md">
+          <h4 class="text-xl font-semibold">Start your free trial</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Share a few details and we’ll reach out within one business day to schedule a short demo.</p>
+
+          <form action="#" method="post" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="name" class="block text-sm font-medium">Name</label>
+              <input id="name" name="name" required type="text" placeholder="Your full name"
+                class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-venusIndigo-300" />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium">Email</label>
+              <input id="email" name="email" required type="email" placeholder="you@company.com"
+                class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-venusIndigo-300" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium">Message</label>
+              <textarea id="message" name="message" required rows="5" placeholder="Brief description of your project or needs"
+                class="mt-1 block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-venusIndigo-300"></textarea>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="submit" class="px-5 py-2 rounded-lg bg-venusIndigo-500 text-white font-semibold shadow-sm hover:bg-venusIndigo-600 focus:outline-none focus:ring-2 focus:ring-venusIndigo-300">Request demo</button>
+              <p class="text-sm text-slate-500 dark:text-slate-300">We respect your privacy and won't share your contact details.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-venusIndigo-500 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 2L7.243 8.485 0 9.27l5.5 4.47L3.823 22 10 18.27 16.177 22 14.5 13.74 20 9.27l-7.243-.785L10 2z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-lg">Venus</span>
+          </a>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 max-w-xs">Product design and engineering for Web3 startups and enterprises — secure, scalable, and user-friendly.</p>
+
+          <div class="mt-4 flex items-center gap-3">
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700/50" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <h5 class="font-semibold">Quick links</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#home" class="hover:underline">Home</a></li>
+              <li><a href="#services" class="hover:underline">Services</a></li>
+              <li><a href="#contact" class="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-semibold">Resources</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#" class="hover:underline">Docs</a></li>
+              <li><a href="#" class="hover:underline">API</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-semibold">Company</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li><a href="#about" class="hover:underline">About</a></li>
+              <li><a href="#" class="hover:underline">Careers</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-semibold">Contact</h5>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>hello@venus.example</li>
+              <li>+1 (555) 123-4567</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        &copy; <span id="year"></span> Venus. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS: theme toggle, mobile menu, small UX helpers -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Load saved theme (if any)
+    const savedTheme = localStorage.getItem('venus-theme');
+    if (savedTheme === 'dark') {
+      htmlEl.classList.add('dark');
+      setIconDark();
+    } else if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+      setIconLight();
+    } else {
+      // default to system preference
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) { htmlEl.classList.add('dark'); setIconDark(); } else { setIconLight(); }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isNowDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('venus-theme', isNowDark ? 'dark' : 'light');
+      if (isNowDark) setIconDark(); else setIconLight();
+      themeToggle.setAttribute('aria-pressed', isNowDark.toString());
+    });
+
+    function setIconDark() {
+      themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />';
+    }
+    function setIconLight() {
+      themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 6.05L5.636 4.636m12.728 0L17.95 6.05M7.05 17.95l-1.414 1.414" />';
+    }
+
+    // Mobile menu
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuButton?.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+      } else {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />';
+      }
+    });
+
+    // Close mobile menu on resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('hamburger').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />';
+      }
+    });
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // close mobile menu after navigation
+          if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
